@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subsea-slay-ml"
+version = "0.1.0"
+description = "Surrogate modelling studies for plain-pipe S-Lay FEA results"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.5,<2",
+  "matplotlib>=3.8,<4",
+  "joblib>=1.4,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jupyterlab>=4.2,<5",
+  "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
